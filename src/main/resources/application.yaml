@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: flashcart
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/flashcart
+    username: ${DB_USERNAME:flashcart}
+    password: ${DB_PASSWORD:flashcart_dev}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
